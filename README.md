@@ -201,3 +201,21 @@ Replace both DLLs and restart both processes.
   card simply doesn't appear.
 - MvcBB.API re-runs the mod's install step because the version changed. It
   makes no schema changes in this release.
+
+## Upgrading to 1.0.3
+
+Replace both DLLs and restart both processes. No schema or API changes; MvcBB.API re-runs the mod's install step because the version changed.
+
+- Optional: connect to the API over loopback. When MvcBB.App and MvcBB.API run on
+  the same server and the App reaches the API through its public address (for
+  example behind a CDN proxy), set `Api:UseLoopback` to `true` in MvcBB.App's
+  configuration (default `false`, so nothing changes unless you turn it on) to
+  open the connection to this machine instead; `Api:LoopbackAddress` (default
+  `127.0.0.1`) can name a different local IP. The URL, Host header and
+  certificate validation are unchanged, and a failed local connect falls back to
+  a normal one. These are the forum's own settings, so one setting covers every
+  mod that uses them. See "Connecting to the API over loopback" in the MvcBB
+  README for the IIS binding requirements and how to verify; log category
+  `MvcBB.FeatureBoard.ApiLoopback`. It needs MvcBB 1.6.3 or later (its declared `MinAppVersion`,
+  which includes the `LoopbackConnector` helper in `MvcBB.Shared`), and the App
+  DLL rebuilt against it. The API DLL is unchanged apart from its version.

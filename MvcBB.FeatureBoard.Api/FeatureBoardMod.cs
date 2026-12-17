@@ -12,11 +12,12 @@ namespace MvcBB.FeatureBoard.Api
 
         public string Id => ModId;
         public string Name => "Feature Board";
-        public string Version => "1.0.2";
+        public string Version => "1.0.3";
 
         // Uses core's layout.head view slot, added in ModKit 1.1.0.
         public string MinCoreVersion => "1.1.0";
         public string? MaxCoreVersion => null;
+        public string? MinAppVersion => "1.6.3";
 
         public void ConfigureServices(IServiceCollection services, IConfiguration configuration)
         {
